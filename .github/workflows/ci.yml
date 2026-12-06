@@ -1,0 +1,39 @@
+# Integración continua de reservas-app.
+# En cada push a main y en cada pull request: pruebas y resumen
+# estricto, una vez por zona horaria (capítulo 14).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Solo leer el repositorio: la CI no escribe nada.
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas (${{ matrix.zona }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        zona: [UTC, Europe/Madrid]
+    env:
+      TZ: ${{ matrix.zona }}
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Pruebas
+        run: npm test
+
+      - name: Resumen estricto
+        run: npm run resumen -- --estricto
