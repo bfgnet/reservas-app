@@ -2,7 +2,8 @@
 // proyecto. Cada mutación sustituye UN texto de UN archivo por otro.
 // Si las pruebas siguen pasando, la mutación «sobrevive»: falta una
 // prueba. Están escritas para la solución de referencia del capítulo
-// 9 (bucle-4); con otro código, algunas saldrán «no aplicables».
+// 9 (bucle-4) y se ajustaron tras la refactorización del capítulo 13;
+// con otro código, algunas saldrán «no aplicables».
 export const MUTACIONES = [
   ["máximo diario: >= por >", "src/dominio/sistema.js",
     "delDia.length >= MAX_ACTIVAS_DIA", "delDia.length > MAX_ACTIVAS_DIA"],
@@ -27,8 +28,8 @@ export const MUTACIONES = [
     "(r) => r.persona === quien && r.fecha === fecha",
     "(r) => r.fecha === fecha"],
   ["consultar: incluye las canceladas", "src/dominio/sistema.js",
-    '.filter((r) => r.estado === "activa"\n        && r.recurso',
-    ".filter((r) => r.recurso"],
+    "return activas()\n      .filter((r) => r.recurso",
+    "return almacen.reservas\n      .filter((r) => r.recurso"],
   ["consultar: sin ordenar", "src/dominio/sistema.js",
     "leerHora(a.inicio) - leerHora(b.inicio)", "0"],
   ["nombre: < por <= (3 letras)", "src/dominio/sistema.js",
@@ -36,7 +37,7 @@ export const MUTACIONES = [
   ["nombre: > por >= (40 letras)", "src/dominio/sistema.js",
     "limpio.length > NOMBRE_MAX", "limpio.length >= NOMBRE_MAX"],
   ["nombre: no se recorta (trim)", "src/dominio/sistema.js",
-    "nombre.trim() : \"\";\n    if (limpio", "nombre : \"\";\n    if (limpio"],
+    "valor.trim() : \"\"", "valor : \"\""],
   ["fecha: no se comprueba que exista (2026-02-30)",
     "src/dominio/tiempo.js", "if (igual) {", "if (true) {"],
   ["hora: se acepta 24:00", "src/dominio/tiempo.js",
