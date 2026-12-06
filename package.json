@@ -15,6 +15,7 @@
     "informe": "node scripts/comprobar-informe.js",
     "resumen": "node scripts/resumen.js",
     "skills": "node scripts/comprobar-skills.js",
-    "refactor": "node scripts/comprobar-refactor.js"
+    "refactor": "node scripts/comprobar-refactor.js",
+    "zonas": "node scripts/probar-zonas.js"
   }
 }
