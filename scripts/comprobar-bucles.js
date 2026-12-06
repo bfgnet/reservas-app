@@ -135,7 +135,7 @@ function archivos(dir, filtro) {
 }
 
 if (!rutaJson) {
-  const prueba = spawnSync(process.execPath, ["--test"], { encoding: "utf8" });
+  const prueba = spawnSync(process.execPath, ["--test", "--test-reporter=tap"], { encoding: "utf8" });
   const num = (nombre) => Number(
     new RegExp(`^# ${nombre} (\\d+)`, "m").exec(prueba.stdout)?.[1] ?? NaN,
   );
