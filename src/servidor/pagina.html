@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reservas-app</title>
+<style>
+  body { font-family: sans-serif; max-width: 40rem; margin: 1rem auto; }
+  form { border: 1px solid #888; padding: .5rem; margin: .5rem 0; }
+  label { display: block; margin: .25rem 0; }
+  pre { background: #eee; padding: .5rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>reservas-app</h1>
+
+<form data-ruta="/recursos">
+  <strong>Alta de recurso</strong>
+  <label>Nombre <input name="nombre" required></label>
+  <label>Tipo <select name="tipo">
+    <option>sala</option><option>equipo</option></select></label>
+  <button>Dar de alta</button>
+</form>
+
+<form data-ruta="/reservas">
+  <strong>Reservar</strong>
+  <label>Persona <input name="persona" required></label>
+  <label>Recurso <input name="recurso" required></label>
+  <label>Fecha <input name="fecha" placeholder="2026-03-02" required></label>
+  <label>Inicio <input name="inicio" placeholder="09:00" required></label>
+  <label>Fin <input name="fin" placeholder="10:00" required></label>
+  <button>Reservar</button>
+</form>
+
+<form data-cancelar>
+  <strong>Cancelar</strong>
+  <label>Persona <input name="persona" required></label>
+  <label>Reserva <input name="id" placeholder="r-1" required></label>
+  <button>Cancelar</button>
+</form>
+
+<form data-consultar>
+  <strong>Consultar el día</strong>
+  <label>Recurso <input name="recurso" required></label>
+  <label>Fecha <input name="fecha" placeholder="2026-03-02" required></label>
+  <button>Consultar</button>
+</form>
+
+<pre id="salida">Aquí aparece la respuesta.</pre>
+
+<script>
+  const salida = document.getElementById("salida");
+
+  async function enviar(metodo, ruta, cuerpo) {
+    const opciones = { method: metodo };
+    if (cuerpo) {
+      opciones.headers = { "content-type": "application/json" };
+      opciones.body = JSON.stringify(cuerpo);
+    }
+    try {
+      const respuesta = await fetch(ruta, opciones);
+      const datos = await respuesta.json();
+      salida.textContent = `${respuesta.status}\n`
+        + JSON.stringify(datos, null, 2);
+    } catch {
+      salida.textContent = "No se pudo completar la petición.";
+    }
+  }
+
+  for (const form of document.querySelectorAll("form")) {
+    form.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      if (form.dataset.ruta) {
+        enviar("POST", form.dataset.ruta, d);
+      } else if ("cancelar" in form.dataset) {
+        const id = encodeURIComponent(d.id);
+        enviar("POST", `/reservas/${id}/cancelar`, { persona: d.persona });
+      } else {
+        const r = encodeURIComponent(d.recurso);
+        const f = encodeURIComponent(d.fecha);
+        enviar("GET", `/recursos/${r}/reservas?fecha=${f}`);
+      }
+    });
+  }
+</script>
+</body>
+</html>

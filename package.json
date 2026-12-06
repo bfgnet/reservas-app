@@ -1,0 +1,19 @@
+{
+  "name": "reservas-app",
+  "version": "0.1.0",
+  "description": "Proyecto del capitulo 12: comandos y skills",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "requisitos": "node scripts/comprobar-requisitos.js",
+    "esqueleto": "node scripts/comprobar-esqueleto.js",
+    "pruebas:generar": "node scripts/generar-pruebas.js",
+    "claudemd": "node scripts/comprobar-claudemd.js",
+    "bucles": "node scripts/comprobar-bucles.js",
+    "mutar": "node scripts/mutar.js",
+    "informe": "node scripts/comprobar-informe.js",
+    "resumen": "node scripts/resumen.js",
+    "skills": "node scripts/comprobar-skills.js"
+  }
+}
