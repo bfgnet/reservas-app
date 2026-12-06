@@ -68,6 +68,13 @@ export function crearSistema({
     }
   }
 
+  function comprobarNoPasado(fecha, { desde }) {
+    const ahoraEnMinutos = ahora().getTime() / 60000;
+    if (leerFecha(fecha) + desde < ahoraEnMinutos) {
+      throw new ErrorReserva("reserva en el pasado");
+    }
+  }
+
   function altaRecurso({ nombre, tipo }) {
     const limpio = limpiarTexto(nombre);
     if (limpio.length < NOMBRE_MIN || limpio.length > NOMBRE_MAX) {
@@ -95,6 +102,7 @@ export function crearSistema({
     if (!existeRecurso(recurso)) {
       throw new ErrorReserva("recurso no existe");
     }
+    comprobarNoPasado(fecha, franja);
     comprobarCupo(quien, fecha);
     comprobarLibre(recurso, fecha, franja);
     almacen.contador += 1;

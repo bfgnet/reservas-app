@@ -218,3 +218,37 @@ test("RF-05 Ejemplo 3: «Sala Z» no existe → recurso no existe", () => {
     { message: "recurso no existe" },
   );
 });
+
+const LAS_10 = new Date(2026, 2, 2, 10, 0);
+
+test("RF-06 Ejemplo 1: a las 10:00, 10:00-11:00 → reserva creada", () => {
+  const sistema = sistemaConSalas(LAS_10);
+  const reserva = pedir(sistema, { inicio: "10:00", fin: "11:00" });
+  assert.equal(reserva.estado, "activa");
+});
+
+test("RF-06 Ejemplo 2: a las 10:00, 09:30-10:30 → en el pasado", () => {
+  const sistema = sistemaConSalas(LAS_10);
+  assert.throws(
+    () => pedir(sistema, { inicio: "09:30", fin: "10:30" }),
+    { message: "reserva en el pasado" },
+  );
+});
+
+test("RF-06 Ejemplo 3: a las 10:00, mañana 08:00-09:00 → creada", () => {
+  const sistema = sistemaConSalas(LAS_10);
+  const reserva = pedir(sistema, {
+    fecha: "2026-03-03", inicio: "08:00", fin: "09:00",
+  });
+  assert.equal(reserva.estado, "activa");
+});
+
+test("RF-06 Ejemplo 4: a las 10:00, ayer 12:00-13:00 → en el pasado", () => {
+  const sistema = sistemaConSalas(LAS_10);
+  assert.throws(
+    () => pedir(sistema, {
+      fecha: "2026-03-01", inicio: "12:00", fin: "13:00",
+    }),
+    { message: "reserva en el pasado" },
+  );
+});
