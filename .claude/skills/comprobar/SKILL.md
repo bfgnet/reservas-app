@@ -2,7 +2,7 @@
 description: Resume el estado del proyecto (pruebas, mutaciones, requisitos y git). Solo la lanzas tú con /comprobar.
 disable-model-invocation: true
 allowed-tools: Bash(npm run -s resumen)
-argument-hint: [foco opcional]
+argument-hint: "[foco opcional]"
 ---
 
 Estado del proyecto, calculado ahora mismo por `npm run -s resumen`:
