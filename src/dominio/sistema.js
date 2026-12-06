@@ -68,10 +68,9 @@ export function crearSistema({
     }
   }
 
-  // Se compara en la hora local de la oficina, como minutosAhora:
-  // getTime() da la hora universal y descuadraba según la zona.
   function comprobarNoPasado(fecha, { desde }) {
-    if (leerFecha(fecha) + desde < minutosAhora()) {
+    const ahoraEnMinutos = ahora().getTime() / 60000;
+    if (leerFecha(fecha) + desde < ahoraEnMinutos) {
       throw new ErrorReserva("reserva en el pasado");
     }
   }
