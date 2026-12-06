@@ -15,6 +15,7 @@ pisen.
 - Impedir que dos reservas se solapen en el mismo recurso.
 - Cancelar una reserva propia con antelación.
 - Consultar las reservas de un recurso en un día.
+- No admitir reservas que empiezan antes de ahora.
 
 ## Fuera de la v1
 - Inicio de sesión y contraseñas: la persona escribe su nombre.
@@ -75,9 +76,15 @@ Ejemplo 1: Sala A el 2026-03-02 con reservas a las 11:00 y a las 09:00 → lista
 Ejemplo 2: Sala A sin reservas ese día → lista vacía
 Ejemplo 3: consultar «Sala Z», que no existe → error «recurso no existe»
 
+### RF-06 No reservar en el pasado
+Una reserva no puede empezar antes de ahora. Empezar justo ahora vale.
+Ejemplo 1: son las 10:00 del 2026-03-02, Ana pide Sala A 10:00-11:00 ese día → reserva creada
+Ejemplo 2: son las 10:00 del 2026-03-02, Ana pide Sala A 09:30-10:30 ese día → error «reserva en el pasado»
+Ejemplo 3: son las 10:00 del 2026-03-02, Ana pide Sala A el 2026-03-03 a las 08:00-09:00 → reserva creada
+Ejemplo 4: son las 10:00 del 2026-03-02, Ana pide Sala A el 2026-03-01 a las 12:00-13:00 → error «reserva en el pasado»
+
 ## Preguntas abiertas
 - ¿Qué pasa con las reservas futuras si se da de baja un recurso? De momento no hay baja.
 - ¿Los datos deben sobrevivir a un reinicio? Se revisa al llegar al despliegue.
-- ¿Se puede reservar en una fecha pasada? De momento sí; se decide antes del despliegue.
 - ¿Cuántos caracteres puede tener el nombre de una persona? De momento no hay límite; se decide antes del despliegue.
 - ¿«Sala A» y «sala a» son el mismo recurso? De momento no; se decide si hay más de una persona dando de alta.

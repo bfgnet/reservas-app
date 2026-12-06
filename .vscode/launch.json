@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Depurar las pruebas del archivo abierto",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--test"],
+      "program": "${file}",
+      "env": { "TZ": "Europe/Madrid" },
+      "skipFiles": ["<node_internals>/**"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Arrancar reservas-app",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/index.js",
+      "env": { "TZ": "Europe/Madrid" },
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}
