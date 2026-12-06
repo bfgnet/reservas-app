@@ -128,3 +128,31 @@ test("RF-03 tipos: fecha en lista no esquiva solapes", () => {
     sistema.consultar({ recurso: "Sala A", fecha: "2026-03-02" }).length, 1,
   );
 });
+
+// La hora de «ahora» se lee en la hora local del equipo. Esta prueba
+// la fija en cuatro zonas para que el resultado no dependa de dónde
+// se ejecuten las pruebas (capítulo 14).
+const ZONAS = ["UTC", "Europe/Madrid", "Atlantic/Canary", "America/New_York"];
+
+test("RF-06 límite: «ahora» no depende de la zona horaria", () => {
+  const original = process.env.TZ;
+  try {
+    for (const zona of ZONAS) {
+      process.env.TZ = zona;
+      const sistema = sistemaConSalas(new Date(2026, 2, 2, 10, 0));
+      assert.throws(
+        () => pedir(sistema, { inicio: "09:30", fin: "10:30" }),
+        { message: "reserva en el pasado" },
+        `en ${zona}, 09:30 ya ha pasado a las 10:00`,
+      );
+      const reserva = pedir(sistema, { inicio: "10:00", fin: "11:00" });
+      assert.equal(reserva.estado, "activa", `en ${zona}, 10:00 vale`);
+    }
+  } finally {
+    if (original === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = original;
+    }
+  }
+});
